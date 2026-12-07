@@ -1,135 +1,714 @@
-<!doctype html>
-<html lang="en" class="h-100">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="">
-    <meta name="author" content="Mark Otto, Jacob Thornton, and Bootstrap contributors">
-    <meta name="generator" content="Hugo 0.88.1">
-    <title>DARUL KİTAP</title>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kur'an Kitaplığım</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-    <link rel="canonical" href="https://getbootstrap.com/docs/5.1/examples/sticky-footer-navbar/">
-
-    
-
-    <!-- Bootstrap core CSS -->
-<link href="css/bootstrap.min.css" rel="stylesheet" >
-
-   
-
-<meta name="theme-color" content="#7952b3">
-
-
-    <style>
-      .bd-placeholder-img {
-        font-size: 1.125rem;
-        text-anchor: middle;
-        -webkit-user-select: none;
-        -moz-user-select: none;
-        user-select: none;
-      }
-
-      @media (min-width: 768px) {
-        .bd-placeholder-img-lg {
-          font-size: 3.5rem;
+  <script>
+    // Tailwind yapılandırması ve Kur'an temalı zümrüt/altın paleti
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+            },
+            gold: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            }
+          }
         }
       }
-	  body {
-  padding-top: 5rem;
-}
-.starter-template {
-  padding: 3rem 1.5rem;
-  text-align: center;
-}
-    </style>
+    };
+  </script>
 
-    
-    <!-- Custom styles for this template -->
-    <link href="sticky-footer-navbar.css" rel="stylesheet">
-  </head>
-  <body class="d-flex flex-column h-100">
-    
-<header>
-  <!-- Fixed navbar -->
-  <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-danger">
-    <div class="container-fluid">
-      <a class="navbar-brand" href="#">DARUL KİTAP</a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="navbarCollapse">
-        <!-- <ul class="navbar-nav me-auto mb-2 mb-md-0">
-          <li class="nav-item">
-            <a class="nav-link active" aria-current="page" href="#">Home</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#">Link</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link disabled">Disabled</a>
-          </li>
-        </ul> -->
-        <!-- <form class="d-flex">
-          <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
-          <button class="btn btn-outline-success" type="submit">Search</button>
-        </form> -->
+  <style>
+    /* Özel kaydırma çubuğu ve yumuşak geçişler */
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    /* Hafif geometrik İslami desen vurgusu */
+    .quran-pattern {
+      background-image: radial-gradient(rgba(16, 185, 129, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+  </style>
+</head>
+<body class="bg-stone-50 text-stone-900 dark:bg-stone-950 dark:text-stone-100 quran-pattern min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- Üst Gezinme Çubuğu -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-stone-900/90 backdrop-blur border-b border-emerald-900/10 dark:border-emerald-500/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Marka / Başlık -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-emerald-800 text-amber-300 flex items-center justify-center shadow-sm shrink-0 border border-amber-400/30">
+          <!-- Kur'an / Açık Kitap SVG İkonu -->
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <div class="truncate">
+          <h1 class="text-base sm:text-lg font-bold tracking-tight truncate text-emerald-950 dark:text-emerald-50">Kur'an Kitaplığı</h1>
+        </div>
+      </div>
+
+      <!-- Sağ Aksiyon Butonları -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          id="refreshBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium rounded-xl bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/70 dark:hover:bg-emerald-900/70 text-emerald-800 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800 transition cursor-pointer"
+          title="Dizini arka planda yeniden tara"
+        >
+          <svg id="refreshIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span class="hidden sm:inline">Yenile</span>
+        </button>
+
+        <button
+          id="themeToggleBtn"
+          type="button"
+          class="p-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 dark:bg-stone-800 dark:hover:bg-stone-700 text-stone-700 dark:text-stone-200 transition cursor-pointer"
+          aria-label="Tema değiştir"
+        >
+          <!-- Güneş / Ay İkonu -->
+          <svg id="sunIcon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg id="moonIcon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
       </div>
     </div>
-  </nav>
-</header>
+  </header>
 
-<!-- Begin page content -->
-<main role="main" class="container">
-  
-  <input type="text" id="searchInput" class="form-control mb-3" onkeyup="filterList()" placeholder="Ara...">
-  <div class="list-group">
+  <!-- Ana İçerik -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
 
-      <a target="_blank" class="list-group-item list-group-item-action" href="evrensel-kuran-tefsiri.html">EVRENSEL KUR'AN TEFSİRİ</a>
-      <a target="_blank" class="list-group-item list-group-item-action" href="kbnd.html">KUR'ANIN SURELERİ BANA NE DİYOR</a>
-      <a target="_blank" class="list-group-item list-group-item-action" href="VahyinAydinligindaYurumek.html">VAHYİN AYDINLIĞINDA YÜRÜMEK</a>
+    <!-- Kur'an'ı Okuyup Anlamaya Yönelik Ayet Manşeti -->
+    <section class="relative overflow-hidden bg-gradient-to-r from-emerald-900 via-emerald-800 to-teal-900 text-white rounded-2xl p-6 sm:p-8 shadow-sm border border-amber-400/30">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="space-y-2.5 max-w-3xl">
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-amber-400/15 text-amber-200 border border-amber-300/25">
+            Sad Suresi • 29. Ayet
+          </span>
+          <blockquote class="text-lg sm:text-2xl font-semibold leading-relaxed text-amber-50">
+            “(Bu Kur'an,) ayetlerini düşünsünler ve akıl sahipleri öğüt alsın diye sana indirdiğimiz mübarek bir kitaptır.”
+          </blockquote>
+         
+        </div>
+        <div id="statsBadge" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-black/25 backdrop-blur-xs text-xs sm:text-sm font-medium text-amber-200 border border-white/10 self-start md:self-auto shrink-0">
+          <span>0 Kitap</span>
+        </div>
+      </div>
 
-      <a target="_blank" class="list-group-item list-group-item-action" href="hz-nuhun-davet-sureci.html">HZ. NUH'UN DAVET SÜRECİ İLE İLGİLİ BİR İNCELEME</a>
-      <a target="_blank" class="list-group-item list-group-item-action" href="kavram.html">KAVRAM ANALİZLERİM</a>
-      <a target="_blank" class="list-group-item list-group-item-action" href="islamda-sehitlik-kavrami.html">İSLAM'DA ŞEHİTLİK KAVRAMI: TANIMI, TEMELLERİ, MERTEBELERİ</a>
-      <a target="_blank" class="list-group-item list-group-item-action" href="23-yillik-peygamberlik-surecinin-kronolojik-incelemesi.html">23 YILLIK PEYGAMBERLİK SÜRECİNİN KRONOLOJİK İNCELEMESİ</a>
-      <a target="_blank" class="list-group-item list-group-item-action" href="kuranda-cocuk-egitimi.html">KUR’AN’DA ÇOCUK EĞİTİMİ</a>
-      <a target="_blank" class="list-group-item list-group-item-action" href="kuranin-korunmuslugu.html">KUR'AN'IN KORUNMUŞLUĞU ÜZERİNE AKADEMİK BİR ÇALIŞMA</a>
+      <!-- Arka Plan Tarama Durum Bildirimi -->
+      <div id="statusBox" class="hidden mt-4 p-3 rounded-xl text-xs sm:text-sm border"></div>
+    </section>
 
-      <a target="_blank" class="list-group-item list-group-item-action" href="hz-nuh-kavminin-sosyolojik-yapisi.html">HZ.NUH KAVMİNİN SOSYOLOJİK YAPISI İLE İLGİLİ BİR ANALİZ</a>
-      <a target="_blank" class="list-group-item list-group-item-action" href="peygamberlerin-vahiy-zorluklari-analizi.html">
-          Peygamber Mücadelesinin Psikolojisi: İlahi Mesajın Tebliğinde Karşılaşılan Zorluklara Dair Kur'an Ayetlerinin Analizi
-      </a>
+    <!-- Kitap Arama Çubuğu -->
+    <section class="bg-white/95 dark:bg-stone-900/95 rounded-2xl border border-stone-200 dark:border-stone-800 p-4 sm:p-5 shadow-sm">
+      <div class="relative">
+        <svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Kitap adına göre ara..."
+          class="w-full pl-10 pr-4 py-2.5 text-sm rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+        />
+      </div>
+    </section>
 
-      <a target="_blank" class="list-group-item list-group-item-action" href="nisa-suresi-1-ayet-nefsi-vahide-ortak-oz.html">
-          NİSA SURESİ 1. AYET: NEFSİ VAHİDE ORTAK ÖZ
-      </a>
-      <a target="_blank" class="list-group-item list-group-item-action" href="nisa-suresi-7-14-ayet-kuranda-miras-ve-vasiyet-konusu.html">
-          NİSA SURESİ 7-14. AYET: KUR’AN’DA MİRAS VE VASİYET KONUSU
-      </a>
-      <a target="_blank" class="list-group-item list-group-item-action" href="dilde-tahrifat-ve-bilincalti-algi-saldirilari.html">
-          DİLDE TAHRİFAT ve BİLİNÇALTI ALGI SALDIRILARI
-      </a>
-      <a target="_blank" class="list-group-item list-group-item-action" href="cennet-ul-mana.html">
-          C E N N E T – ü l M A' N A
-      </a>
-      <a target="_blank" class="list-group-item list-group-item-action" href="kuranin-hayata-mudahalesi.html">
-          KUR’AN’IN HAYATA MÜDAHALESİ
-      </a>
+    <!-- Arka Plan Tarama İskeleti -->
+    <div id="loadingState" class="hidden grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200 dark:border-stone-800 p-5 animate-pulse space-y-3">
+        <div class="h-5 w-3/4 bg-stone-200 dark:bg-stone-800 rounded"></div>
+        <div class="h-4 w-1/3 bg-stone-200 dark:bg-stone-800 rounded"></div>
+      </div>
+      <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200 dark:border-stone-800 p-5 animate-pulse space-y-3">
+        <div class="h-5 w-2/3 bg-stone-200 dark:bg-stone-800 rounded"></div>
+        <div class="h-4 w-1/4 bg-stone-200 dark:bg-stone-800 rounded"></div>
+      </div>
+      <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200 dark:border-stone-800 p-5 animate-pulse space-y-3">
+        <div class="h-5 w-4/5 bg-stone-200 dark:bg-stone-800 rounded"></div>
+        <div class="h-4 w-2/5 bg-stone-200 dark:bg-stone-800 rounded"></div>
+      </div>
+    </div>
 
+    <!-- Kitap Listesi Alanı -->
+    <div id="booksContainer" class="space-y-8">
+      <!-- Dinamik kategorik bölümler veya kart gridi buraya render edilir -->
+    </div>
 
-  </div>
+    <!-- Boş Durum -->
+    <div id="emptyState" class="hidden bg-white dark:bg-stone-900 rounded-2xl border border-dashed border-stone-300 dark:border-stone-700 p-10 text-center space-y-3">
+      <div class="w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 flex items-center justify-center mx-auto">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+        </svg>
+      </div>
+      <h3 class="text-base font-semibold">Listelenecek Kur'an kitabı bulunamadı</h3>
  
-</main>
+    </div>
+  </main>
 
-<footer class="footer mt-auto py-3 bg-light">
-  <div class="container">
-    <span class="text-muted">Fatih ÖZDEMİR-2025-Mardin</span>
+  <!-- Kitap Okuyucu / Önizleme Modalı -->
+  <div id="readerModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-stone-950/75 backdrop-blur-xs">
+    <div class="bg-white dark:bg-stone-900 w-full max-w-6xl h-[88vh] rounded-2xl border border-stone-200 dark:border-stone-800 shadow-2xl flex flex-col overflow-hidden">
+      <!-- Modal Başlık Çubuğu -->
+      <div class="px-4 sm:px-6 py-3.5 border-b border-stone-200 dark:border-stone-800 flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <h3 id="modalBookTitle" class="text-sm sm:text-base font-bold truncate">Kitap Başlığı</h3>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <a
+            id="modalExternalLink"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-xl bg-stone-100 hover:bg-stone-200 dark:bg-stone-800 dark:hover:bg-stone-700 text-stone-700 dark:text-stone-200 transition"
+          >
+            <span>Yeni Sekmede Aç</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          </a>
+          <button
+            id="closeModalBtn"
+            type="button"
+            class="p-2 rounded-xl bg-stone-100 hover:bg-stone-200 dark:bg-stone-800 dark:hover:bg-stone-700 text-stone-700 dark:text-stone-200 transition cursor-pointer"
+            aria-label="Okuyucuyu kapat"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Kitap İçerik Iframe'i -->
+      <div class="flex-1 bg-white relative">
+        <iframe
+          id="readerIframe"
+          title="HTML Kitap Okuyucu"
+          class="w-full h-full border-0"
+          sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
+        ></iframe>
+      </div>
+    </div>
   </div>
-</footer>
 
+  <!-- Alt Bilgi -->
+  <footer class="border-t border-stone-200 dark:border-stone-800 bg-white/90 dark:bg-stone-900/90 py-4 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-500 dark:text-stone-400">
+      <span>Kur'an-ı Kerim Kitaplık Dizini</span>
+      <span>GitHub Pages Otomatik Tarama</span>
+    </div>
+  </footer>
 
-    <script src="js/bootstrap.bundle.min.js" ></script>
+  <script>
+    /**
+     * Arka Plan GitHub Depo Yapılandırması
+     * Kullanıcı adı, depo adı, dal ve opsiyonel başlangıç klasörünü doğrudan buradan tanımlayabilirsiniz.
+     * Boş bırakıldığında sayfa URL'sinden (.github.io) otomatik algılanmaya çalışılır.
+     */
+    const REPO_CONFIG = {
+      owner: 'fatihozdemir23',
+      repo: 'ebook',
+      branch: 'main',
+      basePath: ''
+    };
 
-    <script src="js/script.js" ></script>
-  </body>
+    /**
+     * Uygulama Durumu (State)
+     * Kitap listesini ve arama metnini tutar.
+     */
+    const state = {
+      books: [],
+      searchQuery: ''
+    };
+
+    // DOM Referansları
+    const dom = {
+      refreshBtn: document.getElementById('refreshBtn'),
+      refreshIcon: document.getElementById('refreshIcon'),
+      themeToggleBtn: document.getElementById('themeToggleBtn'),
+      statusBox: document.getElementById('statusBox'),
+      statsBadge: document.getElementById('statsBadge'),
+      searchInput: document.getElementById('searchInput'),
+      loadingState: document.getElementById('loadingState'),
+      booksContainer: document.getElementById('booksContainer'),
+      emptyState: document.getElementById('emptyState'),
+      readerModal: document.getElementById('readerModal'),
+      modalBookTitle: document.getElementById('modalBookTitle'),
+      modalExternalLink: document.getElementById('modalExternalLink'),
+      closeModalBtn: document.getElementById('closeModalBtn'),
+      readerIframe: document.getElementById('readerIframe')
+    };
+
+    /**
+     * Sistem veya kullanıcı tercihine göre tema başlatır.
+     */
+    function initTheme() {
+      try {
+        const savedTheme = localStorage.getItem('quran_books_theme');
+        if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      } catch (err) {
+        console.warn('Tema tercihi okunamadı:', err);
+      }
+    }
+
+    /**
+     * Açık ve koyu tema arasında geçiş yapar.
+     */
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try {
+        localStorage.setItem('quran_books_theme', isDark ? 'dark' : 'light');
+      } catch (err) {
+        console.warn('Tema tercihi kaydedilemedi:', err);
+      }
+    }
+
+    /**
+     * Durum / Hata mesaj kutusunu günceller.
+     */
+    function showStatus(message, type = 'info') {
+      if (!message) {
+        dom.statusBox.classList.add('hidden');
+        dom.statusBox.textContent = '';
+        return;
+      }
+
+      const styles = {
+        info: 'bg-emerald-950/60 text-emerald-100 border-emerald-300/25',
+        success: 'bg-emerald-950/70 text-amber-200 border-amber-400/35',
+        error: 'bg-rose-950/80 text-rose-100 border-rose-400/40'
+      };
+
+      dom.statusBox.className = `mt-4 p-3 rounded-xl text-xs sm:text-sm border ${styles[type] || styles.info}`;
+      dom.statusBox.textContent = message;
+      dom.statusBox.classList.remove('hidden');
+    }
+
+    /**
+     * Dosya veya klasör adını okunabilir başlığa/kategoriye dönüştürür.
+     */
+    function formatLabel(rawName) {
+      if (!rawName) return 'Genel';
+      const cleaned = rawName
+        .replace(/\.html?$/i, '')
+        .replace(/[-_]+/g, ' ')
+        .trim();
+
+      if (!cleaned) return 'Genel';
+
+      return cleaned
+        .split(/\s+/)
+        .map(word => word.charAt(0).toLocaleUpperCase('tr-TR') + word.slice(1))
+        .join(' ');
+    }
+
+    /**
+     * GitHub Pages yayın URL'sini oluşturur.
+     */
+    function buildPagesUrl(owner, repo, filePath) {
+      const cleanOwner = owner.trim();
+      const cleanRepo = repo.trim();
+      const cleanPath = filePath.replace(/^\/+/, '');
+      const isUserSite = cleanRepo.toLowerCase() === `${cleanOwner.toLowerCase()}.github.io`;
+
+      const origin = `https://${cleanOwner}.github.io`;
+      return isUserSite
+        ? `${origin}/${cleanPath}`
+        : `${origin}/${cleanRepo}/${cleanPath}`;
+    }
+
+    /**
+     * HTML dosyasından <title> etiketini çıkarır; bulunamazsa dosya adından biçimlendirilmiş başlık döner.
+     */
+    function extractHtmlTitle(htmlContent, fallbackFileName) {
+      try {
+        const titleMatch = htmlContent.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i);
+        if (titleMatch && titleMatch[1]) {
+          const parser = new DOMParser();
+          const decoded = parser.parseFromString(titleMatch[1], 'text/html').documentElement.textContent || '';
+          const cleaned = decoded.replace(/\s+/g, ' ').trim();
+          if (cleaned) return cleaned;
+        }
+      } catch (err) {
+        console.warn(`<title> ayrıştırılamadı (${fallbackFileName}):`, err);
+      }
+      return formatLabel(fallbackFileName);
+    }
+
+    /**
+     * Her HTML kitabının <title> bilgisini arka planda (sınırlı eşzamanlılıkla) çekip kitap başlığını günceller.
+     */
+    async function enrichBooksWithHtmlTitles(books, concurrency = 5) {
+      if (!Array.isArray(books) || books.length === 0) return books;
+
+      const result = [...books];
+      let currentIndex = 0;
+
+      async function worker() {
+        while (currentIndex < result.length) {
+          const idx = currentIndex++;
+          const book = result[idx];
+
+          try {
+            const response = await fetch(book.url, { cache: 'default' });
+            if (response.ok) {
+              const htmlText = await response.text();
+              book.title = extractHtmlTitle(htmlText, book.fileName);
+            }
+          } catch (err) {
+            console.warn(`Kitap başlığı çekilemedi (${book.path}):`, err);
+          }
+        }
+      }
+
+      const workers = Array.from({ length: Math.min(concurrency, result.length) }, () => worker());
+      await Promise.all(workers);
+
+      return result.sort((a, b) => a.title.localeCompare(b.title, 'tr'));
+    }
+
+    /**
+     * GitHub REST API üzerinden tüm ağaç yapısını çekip .html kitaplarını ayrıştırır.
+     */
+    async function fetchBooksFromGitHub(config, forceRefresh = false) {
+      const owner = (config.owner || '').trim();
+      const repo = (config.repo || '').trim();
+      const branch = (config.branch || 'main').trim();
+      const basePath = (config.basePath || '').trim();
+
+      if (!owner || !repo) {
+        showStatus('Ayarlar tanımlı değil', 'error');
+        state.books = [];
+        renderAll();
+        return;
+      }
+
+      const cacheKey = `quran_reader_cache_v2_${owner}_${repo}_${branch}_${basePath}`.toLowerCase();
+
+      // Önbellek kontrolü (10 dakika)
+      if (!forceRefresh) {
+        try {
+          const cachedRaw = localStorage.getItem(cacheKey);
+          if (cachedRaw) {
+            const cached = JSON.parse(cachedRaw);
+            if (Date.now() - cached.timestamp < 10 * 60 * 1000 && Array.isArray(cached.books)) {
+              state.books = cached.books;
+              showStatus(`${cached.books.length} kitap arka plan önbelleğinden yüklendi.`, 'success');
+              renderAll();
+              return;
+            }
+          }
+        } catch (err) {
+          console.warn('Önbellek okunamadı:', err);
+        }
+      }
+
+      setLoading(true);
+      showStatus('Arka planda  kitap  bilgileri taranıyor...', 'info');
+
+      try {
+        const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/git/trees/${encodeURIComponent(branch)}?recursive=1`;
+        const response = await fetch(apiUrl, {
+          headers: {
+            'Accept': 'application/vnd.github+json'
+          }
+        });
+
+        if (!response.ok) {
+          if (response.status === 404) {
+            throw new Error('Depo veya dal bulunamadı. REPO_CONFIG değişkenindeki bilgileri kontrol edin.');
+          }
+          if (response.status === 403) {
+            throw new Error('GitHub API istek sınırına ulaşıldı. Lütfen birkaç dakika sonra tekrar deneyin.');
+          }
+          throw new Error(`GitHub API hatası oluştu (HTTP ${response.status}).`);
+        }
+
+        const data = await response.json();
+        const treeItems = Array.isArray(data.tree) ? data.tree : [];
+        const normalizedBase = basePath.replace(/^\/+|\/+$/g, '');
+
+        const initialBooks = treeItems
+          .filter(item => item.type === 'blob' && /\.html?$/i.test(item.path))
+          .filter(item => {
+            if (!normalizedBase) return true;
+            return item.path.toLowerCase().startsWith(normalizedBase.toLowerCase() + '/');
+          })
+          .filter(item => {
+            const fileName = item.path.split('/').pop().toLowerCase();
+            return fileName !== 'index.html';
+          })
+          .map((item, idx) => {
+            const fileName = item.path.split('/').pop();
+            return {
+              id: `${item.sha || idx}-${item.path}`,
+              title: formatLabel(fileName),
+              fileName,
+              path: item.path,
+              url: buildPagesUrl(owner, repo, item.path)
+            };
+          });
+
+        const htmlBooks = await enrichBooksWithHtmlTitles(initialBooks);
+
+        state.books = htmlBooks;
+
+        try {
+          localStorage.setItem(cacheKey, JSON.stringify({
+            timestamp: Date.now(),
+            books: htmlBooks
+          }));
+        } catch (err) {
+          console.warn('Önbelleğe yazılamadı:', err);
+        }
+
+        if (htmlBooks.length === 0) {
+          showStatus('Dizin tarandı ancak listelenecek .html kitabı bulunamadı.', 'info');
+        } else {
+          showStatus(`${htmlBooks.length} kitap başlıklarıyla birlikte listelendi.`, 'success');
+        }
+
+        renderAll();
+      } catch (error) {
+        console.error('Dizin tarama hatası:', error);
+        showStatus(error.message || 'Dizin taranırken bir hata oluştu.', 'error');
+        state.books = [];
+        renderAll();
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    /**
+     * Yüklenme durumunu açar/kapatır.
+     */
+    function setLoading(isLoading) {
+      if (isLoading) {
+        dom.loadingState.classList.remove('hidden');
+        dom.loadingState.classList.add('grid');
+        dom.booksContainer.classList.add('hidden');
+        dom.emptyState.classList.add('hidden');
+        dom.refreshIcon.classList.add('animate-spin');
+      } else {
+        dom.loadingState.classList.add('hidden');
+        dom.loadingState.classList.remove('grid');
+        dom.booksContainer.classList.remove('hidden');
+        dom.refreshIcon.classList.remove('animate-spin');
+      }
+    }
+
+    /**
+     * Arama filtresine uyan kitapları döndürür.
+     */
+    function getFilteredBooks() {
+      const q = state.searchQuery.trim().toLocaleLowerCase('tr-TR');
+      if (!q) return state.books;
+
+      return state.books.filter(book =>
+        book.title.toLocaleLowerCase('tr-TR').includes(q)
+      );
+    }
+
+    /**
+     * İstatistik rozetini günceller.
+     */
+    function updateStats() {
+      dom.statsBadge.innerHTML = `<span>${state.books.length} Kitap</span>`;
+    }
+
+    /**
+     * Kartlarda yalnızca kitap isminin göründüğü sade kitap kartı oluşturur.
+     */
+    function createBookCard(book) {
+      const card = document.createElement('article');
+      card.className = 'group bg-white dark:bg-stone-900 rounded-2xl border border-stone-200 dark:border-stone-800 hover:border-emerald-500 dark:hover:border-emerald-500 p-5 shadow-xs hover:shadow-md transition flex items-center justify-between gap-3 cursor-pointer';
+      card.addEventListener('click', () => openBookReader(book));
+
+      const title = document.createElement('h3');
+      title.className = 'text-base font-bold text-stone-900 dark:text-stone-50 group-hover:text-emerald-700 dark:group-hover:text-emerald-300 line-clamp-2 transition';
+      title.textContent = book.title;
+
+      const arrow = document.createElement('span');
+      arrow.className = 'w-8 h-8 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 flex items-center justify-center shrink-0 group-hover:bg-emerald-600 group-hover:text-white transition';
+      arrow.innerHTML = `
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+      `;
+
+      card.appendChild(title);
+      card.appendChild(arrow);
+      return card;
+    }
+
+    /**
+     * Filtrelenmiş kitapları düz kart listesi olarak ekrana çizer.
+     */
+    function renderBooks() {
+      const filtered = getFilteredBooks();
+      dom.booksContainer.innerHTML = '';
+
+      if (filtered.length === 0) {
+        dom.emptyState.classList.remove('hidden');
+        return;
+      }
+
+      dom.emptyState.classList.add('hidden');
+
+      const grid = document.createElement('div');
+      grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4';
+      filtered.forEach(book => grid.appendChild(createBookCard(book)));
+      dom.booksContainer.appendChild(grid);
+    }
+
+    /**
+     * Tüm arayüz bileşenlerini güncel duruma göre yeniden çizer.
+     */
+    function renderAll() {
+      updateStats();
+      renderBooks();
+    }
+
+    /**
+     * Seçilen HTML kitabı modal okuyucuda açar.
+     */
+    function openBookReader(book) {
+      dom.modalBookTitle.textContent = book.title;
+      dom.modalExternalLink.href = book.url;
+      dom.readerIframe.src = book.url;
+
+      dom.readerModal.classList.remove('hidden');
+      dom.readerModal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    /**
+     * Kitap okuyucu modalını kapatır.
+     */
+    function closeBookReader() {
+      dom.readerModal.classList.add('hidden');
+      dom.readerModal.classList.remove('flex');
+      dom.readerIframe.src = 'about:blank';
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    /**
+     * Mevcut sayfa URL'sinden (örneğin `kullanici.github.io/depo/`) varsayılan depo bilgisini çıkarır.
+     */
+    function inferRepoFromLocation() {
+      try {
+        const hostname = window.location.hostname || '';
+        const pathname = window.location.pathname || '/';
+        if (hostname.endsWith('.github.io')) {
+          const owner = hostname.replace('.github.io', '');
+          const segments = pathname.split('/').filter(Boolean);
+          const repo = segments.length > 0 ? segments[0] : `${owner}.github.io`;
+          return { owner, repo, branch: 'main', basePath: '' };
+        }
+      } catch (err) {
+        console.warn('Konumdan depo bilgisi çıkarılamadı:', err);
+      }
+      return null;
+    }
+
+    /**
+     * Olay dinleyicilerini bağlar.
+     */
+    function initEvents() {
+      dom.themeToggleBtn.addEventListener('click', toggleTheme);
+
+      dom.refreshBtn.addEventListener('click', () => {
+        const activeConfig = getEffectiveRepoConfig();
+        fetchBooksFromGitHub(activeConfig, true);
+      });
+
+      dom.searchInput.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        renderBooks();
+      });
+
+      dom.closeModalBtn.addEventListener('click', closeBookReader);
+      dom.readerModal.addEventListener('click', (e) => {
+        if (e.target === dom.readerModal) {
+          closeBookReader();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !dom.readerModal.classList.contains('hidden')) {
+          closeBookReader();
+        }
+      });
+    }
+
+    /**
+     * Değişken olarak tanımlanan REPO_CONFIG ile sayfa konumundan çıkarılan bilgiyi birleştirir.
+     */
+    function getEffectiveRepoConfig() {
+      const inferred = inferRepoFromLocation() || {};
+      return {
+        owner: (REPO_CONFIG.owner || inferred.owner || '').trim(),
+        repo: (REPO_CONFIG.repo || inferred.repo || '').trim(),
+        branch: (REPO_CONFIG.branch || inferred.branch || 'main').trim(),
+        basePath: (REPO_CONFIG.basePath || inferred.basePath || '').trim()
+      };
+    }
+
+    /**
+     * Sayfa yüklendiğinde arka planda otomatik tarama başlatır.
+     */
+    function startBackgroundScan() {
+      const effectiveConfig = getEffectiveRepoConfig();
+      setTimeout(() => {
+        fetchBooksFromGitHub(effectiveConfig, false);
+      }, 0);
+    }
+
+    // Uygulama Başlangıcı
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      initEvents();
+      startBackgroundScan();
+    });
+  </script>
+</body>
 </html>
